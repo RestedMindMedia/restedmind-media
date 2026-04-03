@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RestedMind Media — Answer Engine Optimization</title>
+  <meta name="description" content="RestedMind Media ensures brand visibility by utilizing current and future trends through Answer Engine Optimization. We improve your ranking, citation, and retrieval across AI-based services." />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="RestedMind Media — Answer Engine Optimization" />
+  <meta property="og:description" content="Brand visibility built for the AI era — so you can rest easy knowing the future is bright." />
+  <meta property="og:type" content="website" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream: #FDF6EE;
+      --cream-border: #E8D9C5;
+      --brown-dark: #2C2416;
+      --brown-mid: #7A6A58;
+      --brown-light: #C9B8A0;
+      --green: #2A6B4A;
+      --green-light: #EEF7F3;
+      --green-tag-border: #B8DDD0;
+      --amber: #A0622A;
+      --amber-light: #FDF0E4;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: #F5EDE0;
+      color: var(--brown-dark);
+      min-height: 100vh;
+      padding: 24px 16px;
+    }
+
+    .page { max-width: 860px; margin: 0 auto; }
+
+    /* ── NAV ── */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 0 28px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .nav-logo {
+      font-family: 'Lora', serif;
+      font-size: 20px;
+      color: var(--brown-dark);
+      text-decoration: none;
+    }
+    .nav-logo em { font-style: italic; color: var(--amber); }
+    .nav-links { display: flex; gap: 24px; align-items: center; }
+    .nav-links a {
+      font-size: 14px;
+      color: var(--brown-mid);
+      text-decoration: none;
+      font-weight: 400;
+    }
+    .nav-links a:hover { color: var(--green); }
+    .nav-cta {
+      background: var(--green);
+      color: #fff !important;
+      padding: 9px 20px;
+      border-radius: 100px;
+      font-weight: 500 !important;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: var(--cream);
+      border: 0.5px solid var(--cream-border);
+      border-radius: 20px;
+      padding: 72px 40px 64px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+    .hero-blob-1 {
+      position: absolute; top: -70px; left: -70px;
+      width: 280px; height: 280px;
+      background: radial-gradient(circle, #F5DFC0 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-blob-2 {
+      position: absolute; bottom: -90px; right: -50px;
+      width: 320px; height: 320px;
+      background: radial-gradient(circle, #C9E8DA 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-inner { position: relative; z-index: 1; }
+    .badge {
+      display: inline-block;
+      background: #E8F4EE;
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 6px 18px;
+      border-radius: 100px;
+      margin-bottom: 28px;
+    }
+    h1 {
+      font-family: 'Lora', serif;
+      font-size: clamp(36px, 6vw, 52px);
+      font-weight: 400;
+      line-height: 1.15;
+      color: var(--brown-dark);
+      margin-bottom: 10px;
+    }
+    h1 em { font-style: italic; color: var(--amber); }
+    .hero-tagline {
+      font-size: 16px;
+      font-weight: 300;
+      color: var(--brown-mid);
+      max-width: 440px;
+      margin: 0 auto 36px;
+      line-height: 1.75;
+    }
+    .cta-wrap { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--green);
+      color: #fff;
+      border: none;
+      padding: 14px 30px;
+      border-radius: 100px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: opacity 0.2s;
+    }
+    .btn-primary:hover { opacity: 0.88; }
+    .btn-secondary {
+      background: transparent;
+      color: var(--green);
+      border: 1.5px solid var(--green);
+      padding: 13px 30px;
+      border-radius: 100px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: background 0.2s;
+    }
+    .btn-secondary:hover { background: var(--green-light); }
+
+    /* ── SECTIONS ── */
+    .section { background: var(--cream); border: 0.5px solid var(--cream-border); border-radius: 20px; padding: 44px 40px; margin-bottom: 24px; }
+    .section-label {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 10px;
+    }
+    h2 {
+      font-family: 'Lora', serif;
+      font-size: clamp(22px, 3.5vw, 28px);
+      font-weight: 400;
+      color: var(--brown-dark);
+      line-height: 1.35;
+      margin-bottom: 10px;
+    }
+    .section-sub {
+      font-size: 15px;
+      color: var(--brown-mid);
+      line-height: 1.75;
+      max-width: 540px;
+    }
+
+    /* ── SERVICE CARDS ── */
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-top: 28px; }
+    .card {
+      background: #FDF6EE;
+      border: 0.5px solid var(--cream-border);
+      border-radius: 14px;
+      padding: 22px;
+    }
+    .card-icon {
+      width: 40px; height: 40px;
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 16px;
+    }
+    .card-icon.green { background: #D6EDDF; }
+    .card-icon.amber { background: #FAE8CB; }
+    .card-icon.blue  { background: #D4E8F5; }
+    .card h3 { font-size: 15px; font-weight: 500; color: var(--brown-dark); margin-bottom: 6px; }
+    .card p  { font-size: 13px; color: var(--brown-mid); line-height: 1.65; }
+
+    /* ── DIVIDER ── */
+    .divider { height: 0.5px; background: var(--cream-border); margin: 32px 0; }
+
+    /* ── HOW IT WORKS ── */
+    .steps { display: flex; flex-direction: column; margin-top: 24px; }
+    .step {
+      display: flex; gap: 18px; align-items: flex-start;
+      padding: 18px 0;
+      border-bottom: 0.5px solid #EDE4D8;
+    }
+    .step:last-child { border-bottom: none; }
+    .step-num {
+      width: 30px; height: 30px; min-width: 30px;
+      border-radius: 50%;
+      background: var(--green);
+      color: #fff;
+      font-size: 13px; font-weight: 500;
+      display: flex; align-items: center; justify-content: center;
+      margin-top: 2px;
+    }
+    .step h4 { font-size: 15px; font-weight: 500; color: var(--brown-dark); margin-bottom: 5px; }
+    .step p  { font-size: 13px; color: var(--brown-mid); line-height: 1.65; }
+
+    /* ── INDUSTRIES ── */
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+    .tag {
+      background: var(--green-light);
+      color: var(--green);
+      border: 0.5px solid var(--green-tag-border);
+      font-size: 13px;
+      padding: 7px 16px;
+      border-radius: 100px;
+    }
+
+    /* ── PULL QUOTE ── */
+    .quote {
+      background: var(--amber-light);
+      border-left: 3px solid var(--amber);
+      border-radius: 0 10px 10px 0;
+      padding: 22px 22px 22px 26px;
+      margin-top: 28px;
+    }
+    .quote p {
+      font-family: 'Lora', serif;
+      font-style: italic;
+      font-size: 16px;
+      color: #5A3E1B;
+      line-height: 1.75;
+      margin-bottom: 10px;
+    }
+    .quote span { font-size: 12px; color: #A07A50; font-weight: 500; letter-spacing: 0.05em; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--brown-dark);
+      border-radius: 20px;
+      padding: 48px 40px;
+      text-align: center;
+      color: var(--brown-light);
+    }
+    .footer-logo {
+      font-family: 'Lora', serif;
+      font-size: 26px;
+      color: #F5E8D2;
+      margin-bottom: 12px;
+    }
+    .footer-logo em { font-style: italic; color: #E8A96A; }
+    footer p {
+      font-size: 14px;
+      line-height: 1.75;
+      max-width: 400px;
+      margin: 0 auto 28px;
+    }
+    .btn-footer {
+      display: inline-block;
+      background: var(--amber);
+      color: #fff;
+      padding: 13px 30px;
+      border-radius: 100px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+    .btn-footer:hover { opacity: 0.88; }
+    .footer-links {
+      margin-top: 32px;
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .footer-links a {
+      font-size: 13px;
+      color: #8C7B69;
+      text-decoration: none;
+    }
+    .footer-links a:hover { color: var(--brown-light); }
+    .footer-copy { margin-top: 20px; font-size: 12px; color: #5A4E42; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 600px) {
+      body { padding: 16px 12px; }
+      .hero { padding: 52px 24px 48px; }
+      .section { padding: 32px 24px; }
+      footer { padding: 40px 24px; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <!-- NAV -->
+    <nav>
+      <a class="nav-logo" href="#">Rested<em>Mind</em> Media</a>
+      <div class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#process">How it works</a>
+        <a href="#industries">Industries</a>
+        <a href="#contact" class="nav-cta">Get started</a>
+      </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-blob-1"></div>
+      <div class="hero-blob-2"></div>
+      <div class="hero-inner">
+        <div class="badge">Answer Engine Optimization</div>
+        <h1>Rested<em>Mind</em><br>Media</h1>
+        <p class="hero-tagline">Brand visibility built for the AI era — so you can rest easy knowing the future is bright.</p>
+        <div class="cta-wrap">
+          <a href="#contact" class="btn-primary">Get started →</a>
+          <a href="#services" class="btn-secondary">What is AEO?</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="section" id="services">
+      <div class="section-label">What we do</div>
+      <h2>Visibility where it matters most</h2>
+      <p class="section-sub">As AI-based services reshape how people discover content, we optimize your brand to rank, be cited, and get retrieved — not just on search engines, but inside the tools your customers already use.</p>
+      <div class="cards">
+        <div class="card">
+          <div class="card-icon green">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <circle cx="9" cy="9" r="7" stroke="#2A6B4A" stroke-width="1.5"/>
+              <path d="M6 9.5l2.5 2.5 4-5" stroke="#2A6B4A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h3>AI Ranking</h3>
+          <p>Improve how AI tools cite and surface your content across ChatGPT, Perplexity, and beyond.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon amber">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <path d="M9 2v5M9 11v5M2 9h5M11 9h5" stroke="#A0622A" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3>Content Strategy</h3>
+          <p>Current and future trend alignment — your brand voice stays ahead of the media curve.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon blue">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <rect x="2" y="5" width="14" height="10" rx="2.5" stroke="#185FA5" stroke-width="1.5"/>
+              <path d="M6 5V4a1 1 0 011-1h4a1 1 0 011 1v1" stroke="#185FA5" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <h3>Brand Clarity</h3>
+          <p>Clear-minded messaging that cuts through noise — consistent across every channel and platform.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="section" id="process">
+      <div class="section-label">How it works</div>
+      <h2>Simple, transparent process</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div>
+            <h4>Audit your current presence</h4>
+            <p>We assess how AI systems and search engines currently see and represent your brand.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div>
+            <h4>Build an AEO content roadmap</h4>
+            <p>Structured content designed to be retrieved, cited, and trusted by AI-based services.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div>
+            <h4>Publish, optimize, and iterate</h4>
+            <p>Continuous refinement as the media landscape evolves — your visibility compounds over time.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INDUSTRIES -->
+    <section class="section" id="industries">
+      <div class="section-label">Who we serve</div>
+      <h2>Every industry, every ambition</h2>
+      <p class="section-sub">Whether you're a solo wellness coach or a regional energy utility, we tailor AEO strategy to your goals.</p>
+      <div class="tags">
+        <span class="tag">Wellness Coaches</span>
+        <span class="tag">Solar Energy</span>
+        <span class="tag">Trading Cards</span>
+        <span class="tag">E-commerce</span>
+        <span class="tag">Local Services</span>
+        <span class="tag">Healthcare</span>
+        <span class="tag">Finance</span>
+        <span class="tag">Education</span>
+      </div>
+      <div class="quote">
+        <p>"We help you rest easy knowing the future is bright — leaving you clear minded."</p>
+        <span>RestedMind Media</span>
+      </div>
+    </section>
+
+    <!-- FOOTER / CONTACT -->
+    <footer id="contact">
+      <div class="footer-logo">Rested<em>Mind</em> Media</div>
+      <p>Brand visibility for the AI era. Let's build something that lasts.</p>
+      <a href="mailto:RestedMindMedia@proton.me" class="btn-footer">Start the conversation →</a>
+      <div class="footer-links">
+        <a href="#services">Services</a>
+        <a href="#process">How it works</a>
+        <a href="#industries">Industries</a>
+        <a href="mailto:RestedMindMedia@proton.me">Contact</a>
+      </div>
+      <p class="footer-c
