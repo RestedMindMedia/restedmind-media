@@ -306,6 +306,249 @@
     .footer-links a:hover { color: var(--brown-light); }
     .footer-copy { margin-top: 20px; font-size: 12px; color: #5A4E42; }
 
+    /* ── SCROLL REVEAL ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+
+    /* ── FLOATING BLOBS ── */
+    @keyframes blobFloat1 {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(15px, -20px) scale(1.05); }
+      66% { transform: translate(-10px, 10px) scale(0.97); }
+    }
+    @keyframes blobFloat2 {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(-20px, 15px) scale(0.96); }
+      66% { transform: translate(10px, -10px) scale(1.04); }
+    }
+    .hero-blob-1 { animation: blobFloat1 8s ease-in-out infinite; }
+    .hero-blob-2 { animation: blobFloat2 10s ease-in-out infinite; }
+
+    /* ── CARD HOVER ── */
+    .card {
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 32px rgba(44, 36, 22, 0.08);
+    }
+
+    /* ── STEP HOVER ── */
+    .step {
+      transition: background 0.3s ease, padding-left 0.3s ease;
+      border-radius: 10px;
+      padding-left: 8px;
+      padding-right: 8px;
+    }
+    .step:hover {
+      background: rgba(42, 107, 74, 0.04);
+      padding-left: 16px;
+    }
+
+    /* ── TAG HOVER ── */
+    .tag {
+      transition: background 0.25s ease, transform 0.25s ease, color 0.25s ease;
+      cursor: default;
+    }
+    .tag:hover {
+      background: var(--green);
+      color: #fff;
+      transform: scale(1.06);
+    }
+
+    /* ── HAMBURGER MENU ── */
+    .hamburger {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 6px;
+      z-index: 101;
+    }
+    .hamburger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--brown-dark);
+      margin: 5px 0;
+      border-radius: 2px;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+    .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+    .hamburger.active span:nth-child(2) { opacity: 0; }
+    .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+    /* ── MOBILE NAV OVERLAY ── */
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(253, 246, 238, 0.97);
+      z-index: 100;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .mobile-nav.open {
+      display: flex;
+      opacity: 1;
+    }
+    .mobile-nav a {
+      font-family: 'Lora', serif;
+      font-size: 24px;
+      color: var(--brown-dark);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .mobile-nav a:hover { color: var(--green); }
+    .mobile-nav .nav-cta {
+      background: var(--green);
+      color: #fff !important;
+      padding: 14px 36px;
+      border-radius: 100px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 16px;
+      font-weight: 500;
+    }
+
+    /* ── BACK TO TOP ── */
+    .back-to-top {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      width: 44px;
+      height: 44px;
+      background: var(--green);
+      color: #fff;
+      border: none;
+      border-radius: 50%;
+      font-size: 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.3s ease, transform 0.3s ease, background 0.2s ease;
+      pointer-events: none;
+      z-index: 50;
+      box-shadow: 0 4px 16px rgba(42, 107, 74, 0.25);
+    }
+    .back-to-top.show {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+    .back-to-top:hover { background: #1e5538; }
+
+    /* ── CONTACT FORM ── */
+    .contact-form {
+      max-width: 480px;
+      margin: 28px auto 0;
+      text-align: left;
+    }
+    .form-group {
+      margin-bottom: 16px;
+    }
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--brown-light);
+      margin-bottom: 6px;
+    }
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(201, 184, 160, 0.3);
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      color: #F5E8D2;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+      color: rgba(201, 184, 160, 0.5);
+    }
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--amber);
+      box-shadow: 0 0 0 3px rgba(160, 98, 42, 0.15);
+    }
+    .form-group textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 24px;
+      background: rgba(42, 107, 74, 0.15);
+      border-radius: 12px;
+      margin-top: 28px;
+      max-width: 480px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .form-success.show { display: block; }
+    .form-success p {
+      font-size: 16px;
+      color: #B8DDD0;
+      margin-bottom: 0;
+    }
+    .form-success .check-icon {
+      font-size: 32px;
+      margin-bottom: 8px;
+      display: block;
+    }
+    .btn-submit {
+      display: inline-block;
+      background: var(--amber);
+      color: #fff;
+      padding: 13px 30px;
+      border-radius: 100px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      border: none;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.2s;
+      width: 100%;
+      margin-top: 4px;
+    }
+    .btn-submit:hover { opacity: 0.88; transform: translateY(-1px); }
+
+    /* ── QUOTE ANIMATION ── */
+    .quote {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .quote:hover {
+      transform: scale(1.015);
+      box-shadow: 0 6px 24px rgba(160, 98, 42, 0.1);
+    }
+
     /* ── RESPONSIVE ── */
     @media (max-width: 600px) {
       body { padding: 16px 12px; }
@@ -313,6 +556,8 @@
       .section { padding: 32px 24px; }
       footer { padding: 40px 24px; }
       .nav-links { display: none; }
+      .hamburger { display: block; }
+      .form-row { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -328,17 +573,28 @@
         <a href="#industries">Industries</a>
         <a href="#contact" class="nav-cta">Get started</a>
       </div>
+      <button class="hamburger" aria-label="Toggle menu" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </button>
     </nav>
+
+    <!-- MOBILE NAV -->
+    <div class="mobile-nav" id="mobileNav">
+      <a href="#services" onclick="closeMenu()">Services</a>
+      <a href="#process" onclick="closeMenu()">How it works</a>
+      <a href="#industries" onclick="closeMenu()">Industries</a>
+      <a href="#contact" class="nav-cta" onclick="closeMenu()">Get started</a>
+    </div>
 
     <!-- HERO -->
     <section class="hero">
       <div class="hero-blob-1"></div>
       <div class="hero-blob-2"></div>
       <div class="hero-inner">
-        <div class="badge">Answer Engine Optimization</div>
-        <h1>Rested<em>Mind</em><br>Media</h1>
-        <p class="hero-tagline">Brand visibility built for the AI era — so you can rest easy knowing the future is bright.</p>
-        <div class="cta-wrap">
+        <div class="badge reveal">Answer Engine Optimization</div>
+        <h1 class="reveal reveal-delay-1">Rested<em>Mind</em><br>Media</h1>
+        <p class="hero-tagline reveal reveal-delay-2">Brand visibility built for the AI era — so you can rest easy knowing the future is bright.</p>
+        <div class="cta-wrap reveal reveal-delay-3">
           <a href="#contact" class="btn-primary">Get started →</a>
           <a href="#services" class="btn-secondary">What is AEO?</a>
         </div>
@@ -346,12 +602,12 @@
     </section>
 
     <!-- SERVICES -->
-    <section class="section" id="services">
+    <section class="section reveal" id="services">
       <div class="section-label">What we do</div>
       <h2>Visibility where it matters most</h2>
       <p class="section-sub">As AI-based services reshape how people discover content, we optimize your brand to rank, be cited, and get retrieved — not just on search engines, but inside the tools your customers already use.</p>
       <div class="cards">
-        <div class="card">
+        <div class="card reveal reveal-delay-1">
           <div class="card-icon green">
             <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
               <circle cx="9" cy="9" r="7" stroke="#2A6B4A" stroke-width="1.5"/>
@@ -361,7 +617,7 @@
           <h3>AI Ranking</h3>
           <p>Improve how AI tools cite and surface your content across ChatGPT, Perplexity, and beyond.</p>
         </div>
-        <div class="card">
+        <div class="card reveal reveal-delay-2">
           <div class="card-icon amber">
             <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
               <path d="M9 2v5M9 11v5M2 9h5M11 9h5" stroke="#A0622A" stroke-width="1.5" stroke-linecap="round"/>
@@ -370,7 +626,7 @@
           <h3>Content Strategy</h3>
           <p>Current and future trend alignment — your brand voice stays ahead of the media curve.</p>
         </div>
-        <div class="card">
+        <div class="card reveal reveal-delay-3">
           <div class="card-icon blue">
             <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
               <rect x="2" y="5" width="14" height="10" rx="2.5" stroke="#185FA5" stroke-width="1.5"/>
@@ -384,25 +640,25 @@
     </section>
 
     <!-- HOW IT WORKS -->
-    <section class="section" id="process">
+    <section class="section reveal" id="process">
       <div class="section-label">How it works</div>
       <h2>Simple, transparent process</h2>
       <div class="steps">
-        <div class="step">
+        <div class="step reveal reveal-delay-1">
           <div class="step-num">1</div>
           <div>
             <h4>Audit your current presence</h4>
             <p>We assess how AI systems and search engines currently see and represent your brand.</p>
           </div>
         </div>
-        <div class="step">
+        <div class="step reveal reveal-delay-2">
           <div class="step-num">2</div>
           <div>
             <h4>Build an AEO content roadmap</h4>
             <p>Structured content designed to be retrieved, cited, and trusted by AI-based services.</p>
           </div>
         </div>
-        <div class="step">
+        <div class="step reveal reveal-delay-3">
           <div class="step-num">3</div>
           <div>
             <h4>Publish, optimize, and iterate</h4>
@@ -413,7 +669,7 @@
     </section>
 
     <!-- INDUSTRIES -->
-    <section class="section" id="industries">
+    <section class="section reveal" id="industries">
       <div class="section-label">Who we serve</div>
       <h2>Every industry, every ambition</h2>
       <p class="section-sub">Whether you're a solo wellness coach or a regional energy utility, we tailor AEO strategy to your goals.</p>
@@ -434,14 +690,112 @@
     </section>
 
     <!-- FOOTER / CONTACT -->
-    <footer id="contact">
+    <footer id="contact" class="reveal">
       <div class="footer-logo">Rested<em>Mind</em> Media</div>
       <p>Brand visibility for the AI era. Let's build something that lasts.</p>
-      <a href="mailto:RestedMindMedia@proton.me" class="btn-footer">Start the conversation →</a>
+
+      <!-- Contact Form -->
+      <form id="contactForm" class="contact-form" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="contact" />
+        <p style="display:none"><label>Don't fill this: <input name="bot-field" /></label></p>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" placeholder="Your name" required />
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="you@company.com" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" placeholder="Tell us about your brand and goals..." required></textarea>
+        </div>
+        <button type="submit" class="btn-submit">Start the conversation</button>
+      </form>
+      <div class="form-success" id="formSuccess">
+        <span class="check-icon">&#10003;</span>
+        <p>Thank you! We'll be in touch soon.</p>
+      </div>
+
       <div class="footer-links">
         <a href="#services">Services</a>
         <a href="#process">How it works</a>
         <a href="#industries">Industries</a>
-        <a href="mailto:RestedMindMedia@proton.me">Contact</a>
+        <a href="mailto:RestedMindMedia@proton.me">Email us</a>
       </div>
-      <p class="footer-c
+      <p class="footer-copy">&copy; 2025 RestedMind Media. All rights reserved.</p>
+    </footer>
+
+  </div><!-- .page -->
+
+  <!-- Back to top -->
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">
+    <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 14V4M4 8l5-5 5 5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+
+  <script>
+    // ── Scroll Reveal ──
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    // ── Mobile Menu ──
+    function toggleMenu() {
+      const nav = document.getElementById('mobileNav');
+      const btn = document.querySelector('.hamburger');
+      nav.classList.toggle('open');
+      btn.classList.toggle('active');
+      document.body.style.overflow = nav.classList.contains('open') ? 'hidden' : '';
+    }
+    function closeMenu() {
+      document.getElementById('mobileNav').classList.remove('open');
+      document.querySelector('.hamburger').classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    // ── Back to Top ──
+    const topBtn = document.getElementById('backToTop');
+    window.addEventListener('scroll', () => {
+      topBtn.classList.toggle('show', window.scrollY > 400);
+    }, { passive: true });
+    topBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // ── Contact Form AJAX ──
+    const form = document.getElementById('contactForm');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = form.querySelector('.btn-submit');
+      btn.textContent = 'Sending...';
+      btn.disabled = true;
+
+      try {
+        const response = await fetch('/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: new URLSearchParams(new FormData(form)).toString()
+        });
+        if (response.ok) {
+          form.style.display = 'none';
+          document.getElementById('formSuccess').classList.add('show');
+        } else {
+          btn.textContent = 'Something went wrong — try again';
+          btn.disabled = false;
+        }
+      } catch {
+        btn.textContent = 'Something went wrong — try again';
+        btn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
