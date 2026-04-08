@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Post — RestedMind Media</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream: #FDF6EE;
+      --cream-border: #E8D9C5;
+      --brown-dark: #2C2416;
+      --brown-mid: #7A6A58;
+      --brown-light: #C9B8A0;
+      --green: #2A6B4A;
+      --green-light: #EEF7F3;
+      --amber: #A0622A;
+      --amber-light: #FDF0E4;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: #F5EDE0;
+      color: var(--brown-dark);
+      min-height: 100vh;
+      padding: 24px 16px;
+    }
+
+    .page { max-width: 860px; margin: 0 auto; }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 0 28px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .nav-logo {
+      font-family: 'Lora', serif;
+      font-size: 20px;
+      color: var(--brown-dark);
+      text-decoration: none;
+    }
+    .nav-logo em { font-style: italic; color: var(--amber); }
+    .nav-links { display: flex; gap: 24px; align-items: center; }
+    .nav-links a {
+      font-size: 14px;
+      color: var(--brown-mid);
+      text-decoration: none;
+      font-weight: 400;
+    }
+    .nav-links a:hover { color: var(--green); }
+    .nav-cta {
+      background: var(--green);
+      color: #fff !important;
+      padding: 9px 20px;
+      border-radius: 100px;
+      font-weight: 500 !important;
+    }
+
+    .post-article {
+      background: var(--cream);
+      border: 1px solid var(--cream-border);
+      border-radius: 20px;
+      padding: 48px 40px;
+    }
+
+    .post-article h1 {
+      font-family: 'Lora', serif;
+      font-size: clamp(28px, 4.5vw, 40px);
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+
+    .post-meta {
+      font-size: 14px;
+      color: var(--brown-mid);
+      margin-bottom: 32px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--cream-border);
+    }
+
+    .post-content {
+      font-size: 16px;
+      line-height: 1.8;
+      color: var(--brown-dark);
+    }
+    .post-content p { margin-bottom: 16px; }
+    .post-content h2 {
+      font-family: 'Lora', serif;
+      font-size: 24px;
+      margin: 32px 0 12px;
+    }
+    .post-content h3 {
+      font-family: 'Lora', serif;
+      font-size: 20px;
+      margin: 24px 0 8px;
+    }
+    .post-content ul, .post-content ol {
+      margin: 12px 0 16px 24px;
+    }
+    .post-content li { margin-bottom: 6px; }
+    .post-content blockquote {
+      border-left: 3px solid var(--amber);
+      padding: 12px 20px;
+      margin: 16px 0;
+      background: var(--amber-light);
+      border-radius: 0 8px 8px 0;
+      font-style: italic;
+    }
+    .post-content a { color: var(--green); }
+    .post-content code {
+      background: var(--amber-light);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+    .post-content pre {
+      background: var(--brown-dark);
+      color: var(--cream);
+      padding: 16px 20px;
+      border-radius: 10px;
+      overflow-x: auto;
+      margin: 16px 0;
+    }
+    .post-content pre code {
+      background: none;
+      padding: 0;
+      color: inherit;
+      font-size: 14px;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-top: 24px;
+      font-size: 14px;
+      color: var(--green);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .back-link:hover { text-decoration: underline; }
+
+    .loading {
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--brown-mid);
+      font-size: 15px;
+    }
+
+    footer {
+      background: var(--brown-dark);
+      border-radius: 20px;
+      padding: 48px 40px;
+      text-align: center;
+      color: var(--brown-light);
+      margin-top: 40px;
+    }
+    .footer-logo {
+      font-family: 'Lora', serif;
+      font-size: 26px;
+      color: #F5E8D2;
+      margin-bottom: 12px;
+    }
+    .footer-logo em { font-style: italic; color: #E8A96A; }
+    footer p { font-size: 14px; line-height: 1.75; max-width: 400px; margin: 0 auto 28px; }
+    .footer-links { display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; margin-top: 20px; }
+    .footer-links a { font-size: 13px; color: var(--brown-light); text-decoration: none; }
+    .footer-links a:hover { color: #fff; }
+
+    @media (max-width: 600px) {
+      body { padding: 16px 12px; }
+      .post-article { padding: 32px 20px; }
+      .nav-links { display: none; }
+      footer { padding: 40px 24px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <nav>
+      <a class="nav-logo" href="/">Rested<em>Mind</em> Media</a>
+      <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/blog">Blog</a>
+        <a href="/#services">Services</a>
+        <a href="/#contact" class="nav-cta">Get started</a>
+      </div>
+    </nav>
+
+    <article id="post" class="post-article">
+      <div class="loading">Loading post...</div>
+    </article>
+
+    <a class="back-link" href="/blog">&larr; Back to all posts</a>
+
+    <footer>
+      <div class="footer-logo">Rested<em>Mind</em> Media</div>
+      <p>Brand visibility for the AI era. Let's build something that lasts.</p>
+      <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="/blog">Blog</a>
+        <a href="/#services">Services</a>
+        <a href="mailto:RestedMindMedia@proton.me">Contact</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    function renderMarkdown(text) {
+      let html = escapeHtml(text);
+      // Headings
+      html = html.replace(/^### (.+)$/gm, '<h3>$1</h3>');
+      html = html.replace(/^## (.+)$/gm, '<h2>$1</h2>');
+      // Bold and italic
+      html = html.replace(/\*\*\*(.+?)\*\*\*/g, '<strong><em>$1</em></strong>');
+      html = html.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+      html = html.replace(/\*(.+?)\*/g, '<em>$1</em>');
+      // Inline code
+      html = html.replace(/`([^`]+)`/g, '<code>$1</code>');
+      // Blockquotes
+      html = html.replace(/^&gt; (.+)$/gm, '<blockquote>$1</blockquote>');
+      // Unordered lists
+      html = html.replace(/^- (.+)$/gm, '<li>$1</li>');
+      html = html.replace(/((<li>.*<\/li>\n?)+)/g, '<ul>$1</ul>');
+      // Line breaks into paragraphs
+      html = html.split(/\n\n+/).map(block => {
+        block = block.trim();
+        if (!block) return '';
+        if (block.startsWith('<h') || block.startsWith('<ul') || block.startsWith('<blockquote')) return block;
+        return '<p>' + block.replace(/\n/g, '<br>') + '</p>';
+      }).join('\n');
+      return html;
+    }
+
+    async function loadPost() {
+      const container = document.getElementById('post');
+      const pathParts = window.location.pathname.split('/');
+      const slug = pathParts[pathParts.length - 1];
+
+      if (!slug) {
+        window.location.href = '/blog';
+        return;
+      }
+
+      try {
+        const res = await fetch(`/api/posts/${encodeURIComponent(slug)}`);
+        if (!res.ok) {
+          container.innerHTML = '<div class="loading">Post not found.</div>';
+          return;
+        }
+
+        const post = await res.json();
+        document.title = `${post.title} — RestedMind Media`;
+
+        container.innerHTML = `
+          <h1>${escapeHtml(post.title)}</h1>
+          <div class="post-meta">${new Date(post.createdAt).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })} · ${escapeHtml(post.author)}</div>
+          <div class="post-content">${renderMarkdown(post.content)}</div>
+        `;
+      } catch (err) {
+        container.innerHTML = '<div class="loading">Unable to load post. Please try again later.</div>';
+      }
+    }
+
+    loadPost();
+  </script>
+</body>
+</html>

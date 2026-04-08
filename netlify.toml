@@ -1,0 +1,17 @@
+[functions]
+directory = "netlify/functions"
+
+[[redirects]]
+from = "/blog/*"
+to = "/blog.html"
+status = 200
+
+[[redirects]]
+from = "/post/*"
+to = "/post.html"
+status = 200
+
+[[redirects]]
+from = "/admin"
+to = "/admin.html"
+status = 200
